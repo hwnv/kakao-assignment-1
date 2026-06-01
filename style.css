@@ -1,0 +1,487 @@
+/* 전역 초기화 */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 디자인 토큰 */
+:root {
+  --color-primary:       #672be0;
+  --color-primary-hover: #7c3ff0;
+  --color-primary-light: #f0eaff;
+  --color-danger:        #e53e3e;
+  --color-danger-light:  #fff5f5;
+  --color-text-main:     #1a1a2e;
+  --color-text-sub:      #8a8a9a;
+  --color-border:        #e4daf5;
+  --color-bg:            #f7f5ff;
+  --color-white:         #ffffff;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 52px 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* ── 헤더 ── */
+.header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.app-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -1.5px;
+}
+
+.app-subtitle {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: var(--color-text-sub);
+}
+
+/* ── 주간 뷰 ── */
+.week-view {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.week-view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.week-range {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-sub);
+}
+
+.week-nav-btn {
+  width: 28px;
+  height: 28px;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 1.3rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.week-nav-btn:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.week-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+/* 날짜 셀 */
+.day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 2px;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.day-cell:hover:not(.is-selected) {
+  background: var(--color-primary-light);
+}
+
+/* 선택된 날짜 셀 — 보라 테두리 + 연보라 배경 */
+.day-cell.is-selected {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+.day-name {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-text-sub);
+}
+
+/* 날짜 숫자 — 오늘/선택 상태에서 원형 배경 표시용 컨테이너 */
+.day-number {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  border-radius: 50%;
+}
+
+/* 오늘 날짜 — 보라색 원형 배경 */
+.day-cell.is-today .day-number {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* 선택된 셀의 요일명 강조 */
+.day-cell.is-selected .day-name {
+  color: var(--color-primary);
+}
+
+/* 선택됐지만 오늘이 아닌 셀의 숫자 강조 */
+.day-cell.is-selected:not(.is-today) .day-number {
+  color: var(--color-primary);
+}
+
+/* 일요일 텍스트 색상 */
+.day-cell.is-sunday .day-name {
+  color: var(--color-danger);
+}
+
+.day-cell.is-sunday:not(.is-today):not(.is-selected) .day-number {
+  color: var(--color-danger);
+}
+
+/* Todo 개수 — 0이면 빈 문자열로 공간 유지 */
+.day-count {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  min-height: 13px;
+  line-height: 13px;
+}
+
+/* ── 날짜 네비게이터 ── */
+.date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.date-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-nav-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.date-nav-btn:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.date-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+/* 오늘 날짜일 때 표시되는 배지 */
+.today-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ── 입력 섹션 ── */
+.input-section {
+  margin-bottom: 28px;
+}
+
+.input-wrapper {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 13px 16px;
+  font-size: 0.95rem;
+  color: var(--color-text-main);
+  background: var(--color-white);
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.todo-input:focus {
+  border-color: var(--color-primary);
+}
+
+/* 입력값이 없을 때 에러 스타일 */
+.todo-input.input-error {
+  border-color: var(--color-danger);
+}
+
+.btn-add {
+  padding: 13px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-white);
+  background: var(--color-primary);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.btn-add:hover  { background: var(--color-primary-hover); }
+.btn-add:active { transform: scale(0.97); }
+
+.error-message {
+  margin-top: 8px;
+  font-size: 0.83rem;
+  color: var(--color-danger);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ── 통계 배지 ── */
+.todo-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  color: var(--color-text-sub);
+}
+
+.stat-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+/* ── 필터 탭 (세그먼트 컨트롤 스타일) ── */
+.filter-tabs {
+  display: flex;
+  background: var(--color-primary-light);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.filter-tab {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-text-sub);
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.filter-tab:hover:not(.is-active) {
+  color: var(--color-primary);
+}
+
+/* 선택된 탭 — 흰 배경 + 보라 텍스트로 시각적 구분 */
+.filter-tab.is-active {
+  background: var(--color-white);
+  color: var(--color-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 6px rgba(103, 43, 224, 0.13);
+}
+
+/* ── Todo 목록 ── */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Todo 아이템 카드 ── */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.todo-item:hover {
+  box-shadow: 0 2px 14px rgba(103, 43, 224, 0.09);
+  border-color: var(--color-primary);
+}
+
+/* 완료된 아이템 배경 */
+.todo-item.completed {
+  background: var(--color-primary-light);
+  border-color: var(--color-border);
+}
+
+/* Todo 텍스트 */
+.todo-text {
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  word-break: break-word;
+  color: var(--color-text-main);
+}
+
+/* 완료 시 취소선 + 흐린 색상 */
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--color-text-sub);
+}
+
+/* 인라인 편집 입력창 */
+.edit-input {
+  flex: 1;
+  padding: 6px 10px;
+  font-size: 0.95rem;
+  color: var(--color-text-main);
+  background: var(--color-white);
+  border: 1.5px solid var(--color-primary);
+  border-radius: 8px;
+  outline: none;
+}
+
+/* ── 액션 버튼 그룹 ── */
+.action-buttons {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* 공통 버튼 베이스 */
+.btn-action {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+/* 수정 버튼 */
+.btn-edit {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+.btn-edit:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* 완료/미완료 버튼 — 기본(미완료 상태) */
+.btn-complete {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+  padding: 4px 10px; /* 테두리 두께 보정 */
+}
+.btn-complete:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* 완료/미완료 버튼 — 완료 상태 */
+.btn-complete.is-completed {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+.btn-complete.is-completed:hover {
+  background: var(--color-primary-hover);
+}
+
+/* 삭제 버튼 */
+.btn-delete {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+.btn-delete:hover {
+  background: var(--color-danger);
+  color: var(--color-white);
+}
+
+/* 저장 버튼 */
+.btn-save {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+.btn-save:hover { background: var(--color-primary-hover); }
+
+/* 취소 버튼 */
+.btn-cancel {
+  background: #ededf0;
+  color: var(--color-text-sub);
+}
+.btn-cancel:hover { background: #e0e0e4; }
+
+/* ── 빈 목록 메시지 ── */
+.empty-message {
+  text-align: center;
+  color: var(--color-text-sub);
+  font-size: 0.9rem;
+  padding: 44px 0 20px;
+}

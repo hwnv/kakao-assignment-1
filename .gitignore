@@ -1,0 +1,12 @@
+# Environment variables
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# Project notes
+docs/
+
+# IDE
+.vscode/
