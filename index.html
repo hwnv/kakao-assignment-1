@@ -1,81 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Todo</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <div class="container">
-
-    <!-- 앱 헤더 -->
-    <header class="header">
-      <h1 class="app-title">Todo</h1>
-      <p class="app-subtitle">오늘 할 일을 관리하세요</p>
-    </header>
-
-    <!-- 주간 뷰 -->
-    <div class="week-view">
-      <div class="week-view-header">
-        <button id="prev-week-btn" class="week-nav-btn">&#8249;</button>
-        <span id="week-range" class="week-range"></span>
-        <button id="next-week-btn" class="week-nav-btn">&#8250;</button>
-      </div>
-      <!-- 월~일 7개 날짜 셀 (JS에서 동적 렌더링) -->
-      <div id="week-days" class="week-days"></div>
-    </div>
-
-    <!-- 날짜 네비게이터 -->
-    <!--
-    <div class="date-nav">
-      <button id="prev-date-btn" class="date-nav-btn">&#8249;</button>
-      <div class="date-center">
-        <span id="today-badge" class="today-badge hidden">오늘</span>
-        <span id="date-text" class="date-text"></span>
-      </div>
-      <button id="next-date-btn" class="date-nav-btn">&#8250;</button>
-    </div>
-    -->
-
-    <!-- 입력 섹션 -->
-    <section class="input-section">
-      <div class="input-wrapper">
-        <input
-          type="text"
-          id="todo-input"
-          class="todo-input"
-          placeholder="할 일을 입력하세요..."
-          maxlength="100"
-          autocomplete="off"
-        />
-        <button id="add-btn" class="btn-add">추가</button>
-      </div>
-      <!-- 빈 입력값 제출 시 표시되는 안내 메시지 -->
-      <p id="error-message" class="error-message hidden">할 일을 입력해주세요.</p>
-    </section>
-
-    <!-- Todo 목록 섹션 -->
-    <section class="list-section">
-      <!-- 전체 / 완료 통계 (JS에서 동적 렌더링) -->
-      <div id="todo-stats" class="todo-stats"></div>
-
-      <!-- 상태별 필터 탭 -->
-      <div id="filter-tabs" class="filter-tabs">
-        <button class="filter-tab is-active" data-filter="all">전체</button>
-        <button class="filter-tab" data-filter="active">진행 중</button>
-        <button class="filter-tab" data-filter="completed">완료</button>
-      </div>
-
-      <!-- Todo 아이템이 렌더링되는 목록 -->
-      <ul id="todo-list" class="todo-list"></ul>
-
-      <!-- 목록이 비어있을 때 표시 -->
-      <p id="empty-message" class="empty-message"></p>
-    </section>
-
-  </div>
-
-  <script src="app.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
